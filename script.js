@@ -138,7 +138,7 @@
     launchConfetti(90, rect.left + rect.width / 2, rect.top + 30);
     playCelebrationChord();
 
-    cakePrompt.textContent = "Wish made! Happy 19th Birthday, OKMI Mivah! 🎉";
+    cakePrompt.textContent = "Wish made! Happy 19th Birthday, Okmi Muivah! 🎉";
     relightBtn.classList.remove("hidden");
   }
 
@@ -197,7 +197,7 @@
     {
       src: "last.jpeg",
       tag: "Memory 07 • Finale",
-      caption: "And now—welcome to 19, OKMI Mivah! ✨",
+      caption: "And now—welcome to 19, Okmi Muivah! ✨",
     },
   ];
 
@@ -515,7 +515,7 @@
     const desc = balloonOverlay.querySelector("p");
     if (won) {
       title.textContent = "19 Balloons Popped! 🎉";
-      desc.textContent = "You crushed the 19th birthday challenge, OKMI Mivah!";
+      desc.textContent = "You crushed the 19th birthday challenge, Okmi Muivah!";
       launchConfetti(90);
       playCelebrationChord();
       setTimeout(() => openWinSurprise("19 Balloons Popped! 🎈"), 550);
@@ -624,7 +624,7 @@
     cCtx.fillStyle = "#fff";
     cCtx.font = "bold 12px Plus Jakarta Sans, sans-serif";
     cCtx.textAlign = "center";
-    cCtx.fillText("MIVAH 19", basket.x + basket.width / 2, basket.y + 17);
+    cCtx.fillText("MUIVAH 19", basket.x + basket.width / 2, basket.y + 17);
 
     // Draw & update falling items
     cCtx.font = "28px serif";
@@ -762,7 +762,7 @@
     "You deserve a year full of soft mornings and exciting nights.",
     "Plot twist: Year 19 turns out to be your favorite chapter so far.",
     "Luck is on your side—take that chance you've been overthinking.",
-    "Happy 19th Birthday, OKMI Mivah! Never stop being wonderfully you. 💖",
+    "Happy 19th Birthday, Okmi Muivah! Never stop being wonderfully you. 💖",
   ];
 
   const jarBtn = document.getElementById("jar-btn");
