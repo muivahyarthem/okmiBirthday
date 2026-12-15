@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 19th Birthday, OKMI Mivah!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background floating sparkles & confetti canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">19</span>
+      <span class="brand-name">OKMI Mivah</span>
+    </div>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#hero">Wish</a>
+      <a href="#memories">Memories</a>
+      <a href="#arcade">Games</a>
+      <a href="#wish-jar">Fortune Jar</a>
+    </nav>
+    <button id="sound-toggle" class="icon-btn" type="button" aria-pressed="true" title="Toggle sound effects">
+      <span id="sound-icon">🔊</span>
+      <span class="sound-label">Sound</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero section">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow reveal">Chapter 19 Begins Today</p>
+        <h1 class="hero-title reveal">
+          Happy 19th Birthday,<br />
+          <span class="gradient-text">OKMI Mivah</span>
+        </h1>
+        <p class="hero-subtitle reveal">
+          Nineteen years of warmth, laughter, and unforgettable moments.
+          Make a wish, blow out the candles, and explore your birthday surprise below.
+        </p>
+
+        <!-- Interactive Birthday Cake -->
+        <div class="cake-stage reveal" id="cake-stage">
+          <div class="cake" id="birthday-cake" role="button" tabindex="0" aria-label="Tap to blow out the 19th birthday candles">
+            <div class="candles">
+              <div class="candle">
+                <span class="candle-num">1</span>
+                <div class="flame" data-flame></div>
+                <div class="smoke" data-smoke></div>
+              </div>
+              <div class="candle">
+                <span class="candle-num">9</span>
+                <div class="flame" data-flame></div>
+                <div class="smoke" data-smoke></div>
+              </div>
+            </div>
+            <div class="cake-top">
+              <div class="frosting-drip"></div>
+            </div>
+            <div class="cake-middle"></div>
+            <div class="cake-plate"></div>
+          </div>
+          <p class="cake-prompt" id="cake-prompt">Tap the cake to blow out the candles &amp; make a wish ✨</p>
+          <button id="relight-btn" class="ghost-btn hidden" type="button">Relight Candles 🔥</button>
+        </div>
+
+        <div class="hero-actions reveal">
+          <a href="#memories" class="primary-btn">Start Memory Reel →</a>
+          <a href="#arcade" class="secondary-btn">Play Birthday Games 🎮</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONE-BY-ONE CAR RIDE MEMORY DRIVE -->
+    <section id="memories" class="memories section">
+      <div class="section-header">
+        <p class="eyebrow">Road Trip to 19</p>
+        <h2>Cruising Through Mivah's Memories</h2>
+        <p class="section-desc">
+          Hop in! Look through the windshield as we drive past each memory one by one.
+        </p>
+      </div>
+
+      <div class="car-cabin" id="car-cabin">
+        <!-- Rearview mirror & top windshield trim -->
+        <div class="windshield-top">
+          <div class="rearview-mirror" aria-hidden="true">
+            <span>OKMI • 19</span>
+          </div>
+        </div>
+
+        <!-- Scenic outside view -->
+        <div class="windshield-view" id="windshield-view">
+          <div class="sky-layer">
+            <div class="sun-glow"></div>
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+          </div>
+
+          <div class="hills-layer">
+            <div class="hill hill-back"></div>
+            <div class="hill hill-front"></div>
+          </div>
+
+          <!-- Passing roadside trees/lights -->
+          <div class="scenery-track" aria-hidden="true">
+            <span class="roadside-item tree-l">🌲</span>
+            <span class="roadside-item tree-r">🌴</span>
+            <span class="roadside-item lamp-l">✨</span>
+            <span class="roadside-item lamp-r">🎈</span>
+          </div>
+
+          <!-- Perspective highway -->
+          <div class="road-layer" aria-hidden="true">
+            <div class="road-surface">
+              <div class="road-dashes" id="road-dashes"></div>
+            </div>
+          </div>
+
+          <!-- One-by-one Memory Billboard -->
+          <article class="polaroid-frame memory-billboard" id="polaroid-frame">
+            <div class="photo-viewport">
+              <img id="spotlight-img" src="" alt="Birthday memory of OKMI Mivah" />
+              <span class="photo-tag" id="photo-tag">Memory</span>
+            </div>
+            <div class="photo-caption-bar">
+              <p class="photo-caption" id="photo-caption"></p>
+              <div class="photo-meta">
+                <span id="photo-counter">1 / 7</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Car Dashboard -->
+        <div class="car-dashboard">
+          <div class="dash-left">
+            <div class="steering-wheel" id="steering-wheel" aria-hidden="true">
+              <div class="wheel-rim"></div>
+              <div class="wheel-hub">19</div>
+            </div>
+            <div class="speed-gauge">
+              <span class="speed-num" id="speed-num">19</span>
+              <span class="speed-unit">MPH</span>
+            </div>
+          </div>
+
+          <div class="dash-controls">
+            <button id="prev-photo" class="drive-btn" type="button" aria-label="Reverse to previous memory">
+              ← Reverse
+            </button>
+            <button id="next-photo" class="drive-btn drive-forward" type="button" aria-label="Drive to next memory">
+              Drive Next →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Dots & Controls -->
+      <div class="memory-controls">
+        <div class="progress-dots" id="progress-dots" role="tablist" aria-label="Photo selector"></div>
+        <div class="memory-buttons">
+          <button id="autoplay-btn" class="secondary-btn" type="button">🚗 Auto-Drive</button>
+          <button id="video-memory-btn" class="ghost-btn" type="button">🎬 Watch Throwback Clip</button>
+        </div>
+      </div>
+    </section>
+        <div class="memory-buttons">
+          <button id="autoplay-btn" class="secondary-btn" type="button">▶ Auto-Play Story</button>
+          <button id="video-memory-btn" class="ghost-btn" type="button">🎬 Watch Throwback Clip</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIRTHDAY ARCADE (GAMES) -->
+    <section id="arcade" class="arcade section">
+      <div class="section-header">
+        <p class="eyebrow">Birthday Arcade</p>
+        <h2>Play &amp; Celebrate</h2>
+        <p class="section-desc">
+          Pick a mini-game! Pop 19 balloons before time runs out, or catch falling cupcakes &amp; gifts.
+        </p>
+      </div>
+
+      <div class="game-tabs" role="tablist" aria-label="Choose a birthday game">
+        <button class="tab-btn active" data-game="balloons" role="tab" aria-selected="true" type="button">
+          🎈 Pop 19 Balloons
+        </button>
+        <button class="tab-btn" data-game="catcher" role="tab" aria-selected="false" type="button">
+          🧁 Cupcake Catcher
+        </button>
+      </div>
+
+      <!-- GAME 1: POP 19 BALLOONS -->
+      <div class="game-panel active" id="panel-balloons">
+        <div class="hud">
+          <div class="hud-stat">
+            <span class="hud-label">Popped</span>
+            <span class="hud-value"><span id="balloon-score">0</span> / 19</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">Time Left</span>
+            <span class="hud-value"><span id="balloon-time">30</span>s</span>
+          </div>
+          <button id="balloon-start" class="primary-btn small-btn" type="button">Start Game</button>
+        </div>
+        <div class="game-stage" id="balloon-stage">
+          <div class="game-overlay" id="balloon-overlay">
+            <h3>Pop 19 Balloons!</h3>
+            <p>Golden balloons give <strong>+3</strong>. Avoid the spiky dark balloons (<strong>-2</strong>).</p>
+            <button id="balloon-overlay-btn" class="primary-btn" type="button">Let's Pop! 🎈</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME 2: CUPCAKE CATCHER -->
+      <div class="game-panel" id="panel-catcher">
+        <div class="hud">
+          <div class="hud-stat">
+            <span class="hud-label">Score</span>
+            <span class="hud-value" id="catcher-score">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">Lives</span>
+            <span class="hud-value" id="catcher-lives">❤️❤️❤️</span>
+          </div>
+          <button id="catcher-start" class="primary-btn small-btn" type="button">Start Game</button>
+        </div>
+        <div class="game-stage catcher-stage" id="catcher-stage">
+          <canvas id="catcher-canvas" width="680" height="380"></canvas>
+          <div class="game-overlay" id="catcher-overlay">
+            <h3>Cupcake &amp; Gift Catcher</h3>
+            <p>Move your mouse, drag, or use <strong>← / →</strong> keys to catch cupcakes (🧁) &amp; gifts (🎁). Reach <strong>19 points</strong> to unlock a birthday surprise!</p>
+            <button id="catcher-overlay-btn" class="primary-btn" type="button">Start Catching 🧁</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORTUNE / WISH JAR -->
+    <section id="wish-jar" class="wish-jar section">
+      <div class="section-header">
+        <p class="eyebrow">19th Year Magic</p>
+        <h2>Tap the Birthday Fortune Jar</h2>
+        <p class="section-desc">
+          Pull a glowing wish note for your 19th year—each tap reveals a new blessing, compliment, or dare!
+        </p>
+      </div>
+
+      <div class="jar-container">
+        <button id="jar-btn" class="jar-card" type="button" aria-label="Pull a birthday fortune">
+          <span class="jar-emoji">✨🫙✨</span>
+          <span class="jar-cta">Tap to Draw a 19th-Year Note</span>
+        </button>
+        <div class="fortune-slip" id="fortune-slip" aria-live="polite">
+          <span class="fortune-badge" id="fortune-badge">Wish #19</span>
+          <p class="fortune-text" id="fortune-text">
+            Tap the jar to reveal your first birthday fortune for age 19!
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIDEO MODAL (HIDDEN BY DEFAULT) -->
+  <div class="modal-backdrop hidden" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="video-modal-title">Throwback Clip 🎬</h3>
+        <button id="close-video-modal" class="icon-btn" type="button" aria-label="Close video">✕</button>
+      </div>
+      <video id="memory-video" controls playsinline preload="metadata">
+        <source src="VID-20201030-WA0006.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+
+  <!-- WIN SURPRISE MODAL (HIDDEN BY DEFAULT) -->
+  <div class="modal-backdrop hidden" id="surprise-modal" role="dialog" aria-modal="true" aria-labelledby="surprise-title">
+    <div class="modal-card surprise-card">
+      <div class="modal-header">
+        <h3 id="surprise-title">You Won! 🎁</h3>
+        <button id="close-surprise-modal" class="icon-btn" type="button" aria-label="Close surprise">✕</button>
+      </div>
+
+      <!-- Unwrap step -->
+      <div class="surprise-wrapped" id="surprise-wrapped">
+        <button id="unwrap-gift-btn" class="gift-box-btn" type="button" aria-label="Unwrap your birthday surprise">
+          <span class="gift-emoji">🎁</span>
+          <span class="gift-hint">Tap to Unwrap Your 19th Birthday Surprise!</span>
+        </button>
+      </div>
+
+      <!-- Revealed step -->
+      <div class="surprise-revealed hidden" id="surprise-revealed">
+        <div class="vip-crown">👑</div>
+        <h4 class="vip-heading">Official 19th Birthday VIP Pass</h4>
+        <p class="vip-message">
+          Happy 19th Birthday, <strong>OKMI Mivah</strong>! You crushed the game and unlocked your golden birthday blessing:
+          may this year bring you effortless joy, bold adventures, and endless reasons to smile. ✨
+        </p>
+        <div class="vip-voucher">
+          <span>🎟️</span>
+          <span>Good for: <strong>1x Unlimited Birthday Wishes &amp; Cake</strong></span>
+        </div>
+        <div class="surprise-actions">
+          <button id="surprise-video-btn" class="primary-btn" type="button">🎬 Watch Throwback Clip</button>
+          <button id="surprise-confetti-btn" class="secondary-btn" type="button">🎉 More Confetti</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Made with love for <strong>OKMI Mivah</strong>'s 19th Birthday ✨</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
